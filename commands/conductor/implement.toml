@@ -284,12 +284,59 @@ CRITICAL: You must validate the success of every tool call. If any tool call fai
 3.  **Detect Platform:**
     Determine which platform you are running on:
     - **Claude/OpenCode:** You have access to the `Task` tool
+    - **Vibe:** You have access to the `task` tool
     - **Gemini CLI:** You have access to the `shell` tool and can invoke `gemini -i`
 
 4.  **Spawn Verification Agent (Platform-Specific):**
 
     **FOR CLAUDE/OPENCODE:**
     Use the `Task` tool with the following prompt:
+
+    ```
+    You are an independent verification agent. Your task is to perform gap analysis comparing spec requirements against CURRENT codebase state.
+
+    INPUT YOU RECEIVE:
+    - Spec requirements: <spec_content>
+    - Current file tree: <git_ls_tree_output>
+    - Current file contents: <actual_file_contents>
+    - Test file contents: <test_file_contents>
+    - Tech stack: <tech_stack_content>
+    - Product context: <product_content>
+
+    YOUR JOB:
+    Compare the spec requirements against the CURRENT STATE of the codebase to identify gaps.
+
+    For each spec requirement:
+    1. Extract: What does the spec require?
+    2. Verify: Does the current codebase contain this functionality?
+    3. Test: Do tests exist that verify this requirement?
+    4. Categorize: VERIFIED | PARTIAL | MISSING
+
+    OUTPUT FORMAT (strictly follow - FACTS ONLY, NO VERDICT):
+    === GAP ANALYSIS REPORT ===
+    Track: <track_description>
+
+    REQUIREMENT ANALYSIS:
+    1. [<requirement_name>]
+       - Spec requires: <from spec text>
+       - Current state shows: <what exists in codebase NOW>
+       - Tests: <yes/no, which test files>
+       - Status: VERIFIED | PARTIAL | MISSING
+       - If PARTIAL/MISSING: Specific gap description
+
+    [... repeat for all requirements ...]
+
+    GAP SUMMARY:
+    - Total requirements: <n>
+    - Verified: <n>
+    - Partial: <n>
+    - Missing: <n>
+
+    END REPORT
+    ```
+
+    **FOR VIBE:**
+    Use the `task` tool with the following prompt:
 
     ```
     You are an independent verification agent. Your task is to perform gap analysis comparing spec requirements against CURRENT codebase state.
@@ -398,6 +445,7 @@ CRITICAL: You must validate the success of every tool call. If any tool call fai
 
 5.  **Await Gap Analysis:**
     - **Claude/OpenCode:** Use `TaskOutput` to block until verification completes
+    - **Vibe:** Use `TaskOutput` to block until verification completes
     - **Gemini CLI:** The shell command blocks; read the report file after completion
     - Receive the gap analysis report from the agent
 
@@ -422,7 +470,7 @@ CRITICAL: You must validate the success of every tool call. If any tool call fai
         - Proceed to section 6.0 "Finalize Track"
         - Update track status to `[x]` in `conductor/tracks.md`
         - Announce verification passed with evidence summary
-        - Clean up temporary files (for Gemini: remove `conductor/tmp/.verify_*`)
+        - Clean up temporary files (for Gemini/Vibe: remove `conductor/tmp/.verify_*`)
 
         **If RESUME_REQUIRED:**
         - DO NOT mark track as `[x]`

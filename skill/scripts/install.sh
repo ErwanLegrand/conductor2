@@ -46,6 +46,7 @@ echo "Installing to:"
 install_skill "$HOME/.opencode/skill/conductor" "$SKILL_DIR/SKILL.md"
 install_skill "$HOME/.claude/skills/conductor" "$SKILL_DIR/SKILL.md"
 install_skill "$HOME/.codex/skills/conductor" "$SKILL_DIR/SKILL.md"
+install_skill "$HOME/.vibe/skills/conductor" "$SKILL_DIR/SKILL.md"
 install_gemini "$HOME/.gemini/extensions/conductor"
 install_skill "$HOME/.gemini/antigravity/skills/conductor" "$SKILL_DIR/SKILL.md"
 

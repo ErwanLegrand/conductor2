@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 echo "Installing Conductor..."
 
-for dir in "$HOME/.opencode/skill/conductor" "$HOME/.claude/skills/conductor" "$HOME/.codex/skills/conductor"; do
+for dir in "$HOME/.opencode/skill/conductor" "$HOME/.claude/skills/conductor" "$HOME/.codex/skills/conductor" "$HOME/.vibe/skills/conductor"; do
     rm -rf "$dir"
     mkdir -p "$dir"
     cp "$ROOT/skill/SKILL.md" "$dir/"

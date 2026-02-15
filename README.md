@@ -30,6 +30,7 @@ That's it. Restart your AI shell and ask it to "set up conductor" in any project
 | OpenCode | `./install.sh` | Natural language |
 | Claude Code | `./install.sh` | Natural language |
 | Codex | `./install.sh` | Natural language |
+| Mistral Vibe | `./install.sh` | Natural language |
 | Gemini CLI | `./install.sh` | Slash commands (`/conductor:setup`) |
 | Antigravity | `./install.sh` | Natural language |
 | GitHub Copilot | See `copilot-agent/` | Per-project agent |
